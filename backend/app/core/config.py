@@ -17,8 +17,8 @@ class Settings:
     PORT: int = int(os.getenv("PORT", "8000"))
 
     CLINIC_OPEN_HOUR: int = 9
+    CLINIC_CLOSE_HOUR: int = 21
     DAILY_BOOKING_LIMIT: int = 200
     APP_TIMEZONE: str = os.getenv("APP_TIMEZONE", "Asia/Kolkata")
-
 
 settings = Settings()
