@@ -51,7 +51,6 @@ function BookingRow({ booking }: { booking: Booking }) {
       <td className="whitespace-nowrap px-4 py-3 font-semibold text-foreground">#{booking.token_number}</td>
       <td className="px-4 py-3">
         <div className="font-medium">{booking.patient_name}</div>
-        <div className="text-xs text-muted-foreground">{booking.spoken_token}</div>
       </td>
       <td className="whitespace-nowrap px-4 py-3 text-sm">{formatReportingTime(booking.reporting_time)}</td>
       <td className="px-4 py-3">
@@ -69,7 +68,7 @@ function BookingRow({ booking }: { booking: Booking }) {
             Paid
           </Button>
           <Button
-            disabled={booking.is_completed || isUpdatingCompleted}
+            disabled={!booking.is_paid || booking.is_completed || isUpdatingCompleted}
             onClick={() => markCompleted.mutate(booking.id)}
             size="sm"
             variant="default"
@@ -98,7 +97,7 @@ export function QueueTable({ scanType }: QueueTableProps) {
           <CardDescription>Auto-refreshes every 10 seconds</CardDescription>
         </div>
         <div className="rounded-md bg-muted px-2.5 py-1 text-sm font-medium text-muted-foreground">
-          {queue.data?.length ?? 0} waiting
+          {queue.data ? queue.data.filter((item) => !item.is_completed).length : 0} waiting
         </div>
       </CardHeader>
       <CardContent>
